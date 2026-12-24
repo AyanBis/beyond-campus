@@ -6,7 +6,7 @@ import gsap from 'gsap';
 import { ArrowRight } from 'lucide-react';
 import { EVENT_META } from '@/lib/event-config';
 
-const SESSION_KEY = 'bc_curtain_intro_played_v1';
+const SESSION_KEY = 'hyc_curtain_intro_played_v1';
 const PANEL_COUNT = 7;
 
 interface CurtainIntroProps {
@@ -27,16 +27,14 @@ export function CurtainIntro({ onComplete }: CurtainIntroProps) {
     try {
       sessionStorage.setItem(SESSION_KEY, '1');
     } catch {
-      // Ignore storage errors in restricted contexts
+      // Ignore storage errors
     }
     setVisible(false);
     onComplete();
   }, [onComplete]);
 
   const handleSkip = useCallback(() => {
-    if (tlRef.current) {
-      tlRef.current.kill();
-    }
+    if (tlRef.current) tlRef.current.kill();
     finish();
   }, [finish]);
 
@@ -69,60 +67,33 @@ export function CurtainIntro({ onComplete }: CurtainIntroProps) {
 
       const tl = gsap.timeline({
         defaults: { ease: 'power4.out' },
-        onComplete: () => {
-          finish();
-        },
+        onComplete: () => finish(),
       });
       tlRef.current = tl;
 
-      tl.to(brandRef.current, {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 0.55,
-      })
+      tl.to(brandRef.current, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5 })
         .to(
           chars,
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.65,
-            stagger: { each: 0.032, from: 'center' },
+            duration: 0.62,
+            stagger: { each: 0.028, from: 'center' },
             ease: 'expo.out',
           },
           '-=0.22'
         )
-        .to(
-          taglineRef.current,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.45,
-          },
-          '-=0.32'
-        )
+        .to(taglineRef.current, { opacity: 1, y: 0, duration: 0.42 }, '-=0.3')
         .to(
           sweepRef.current,
-          {
-            xPercent: 130,
-            opacity: 0.9,
-            duration: 0.72,
-            ease: 'power2.inOut',
-          },
+          { xPercent: 130, opacity: 0.85, duration: 0.68, ease: 'power2.inOut' },
           '-=0.2'
         )
         .to(
           [brandRef.current, titleRef.current, taglineRef.current],
-          {
-            opacity: 0,
-            y: -26,
-            filter: 'blur(6px)',
-            duration: 0.42,
-            ease: 'power3.in',
-          },
+          { opacity: 0, y: -24, filter: 'blur(6px)', duration: 0.4, ease: 'power3.in' },
           '+=0.08'
         )
-        // Independent perspective curtain panel drop with varied timing & rotation
         .to(
           panels,
           {
@@ -130,28 +101,16 @@ export function CurtainIntro({ onComplete }: CurtainIntroProps) {
             rotateX: (i: number) => (i % 2 === 0 ? -18 : 18),
             rotateY: (i: number) => (i - 3) * 2.8,
             scale: 0.96,
-            duration: (i: number) => 0.78 + (i % 3) * 0.14,
-            stagger: {
-              each: 0.055,
-              from: 'center',
-            },
+            duration: (i: number) => 0.74 + (i % 3) * 0.14,
+            stagger: { each: 0.052, from: 'center' },
             ease: 'power4.inOut',
           },
           '-=0.14'
         )
-        .to(
-          rootRef.current,
-          {
-            opacity: 0,
-            duration: 0.18,
-          },
-          '-=0.16'
-        );
+        .to(rootRef.current, { opacity: 0, duration: 0.18 }, '-=0.16');
     }, rootRef);
 
-    return () => {
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, [finish, onComplete]);
 
   if (!visible) return null;
@@ -163,7 +122,7 @@ export function CurtainIntro({ onComplete }: CurtainIntroProps) {
       ref={rootRef}
       className="curtain-root"
       role="region"
-      aria-label="Beyond Campus opening sequence"
+      aria-label="HACK YOUR CAMPUS opening sequence"
     >
       <div className="curtain-panels" aria-hidden="true">
         {Array.from({ length: PANEL_COUNT }).map((_, i) => (
@@ -206,7 +165,7 @@ export function CurtainIntro({ onComplete }: CurtainIntroProps) {
         </div>
 
         <div ref={taglineRef} className="curtain-tagline">
-          {EVENT_META.tagline}
+          {EVENT_META.statement}
         </div>
       </div>
 

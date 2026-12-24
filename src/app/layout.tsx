@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Space_Grotesk, Manrope, DM_Mono } from 'next/font/google';
+import { Space_Grotesk, Manrope, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -16,9 +16,9 @@ const manrope = Manrope({
   display: 'swap',
 });
 
-const dmMono = DM_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '500', '600'],
   variable: '--font-mono',
   display: 'swap',
 });
@@ -27,20 +27,34 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#041f2b',
+  themeColor: '#16090D',
 };
 
+const SITE_TITLE = 'HACK YOUR CAMPUS | Startup Grind KIIT';
+const SITE_DESC =
+  'An online campus innovation challenge by Startup Grind KIIT. Identify real problems within your college, develop innovative solutions and pitch your ideas to industry judges.';
+
 export const metadata: Metadata = {
-  title: 'Beyond Campus | Startup Grind KIIT Innovation Challenge',
-  description:
-    'Every Campus Has Problems. Every Problem Has Potential. An online campus innovation challenge by Startup Grind KIIT open to college students across India. Submission deadline: 8 January 2027.',
+  title: SITE_TITLE,
+  description: SITE_DESC,
   keywords: [
-    'Beyond Campus',
+    'HACK YOUR CAMPUS',
     'Startup Grind KIIT',
     'campus innovation challenge',
     'student pitch competition',
-    'online innovation challenge India',
+    'online hackathon India',
   ],
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESC,
+    type: 'website',
+    siteName: 'HACK YOUR CAMPUS',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESC,
+  },
 };
 
 export default function RootLayout({
@@ -49,7 +63,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${manrope.variable} ${dmMono.variable}`}>
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

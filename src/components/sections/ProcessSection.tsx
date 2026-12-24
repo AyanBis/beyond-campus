@@ -2,45 +2,35 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, CalendarDays, Users, MonitorPlay, ArrowRight, Sparkles } from 'lucide-react';
+import { CheckCircle2, CalendarDays, Users, MonitorPlay, ArrowRight } from 'lucide-react';
 import { PROCESS_STAGES, ProcessStage } from '@/lib/event-config';
 import { MOTION_EASE, MOTION_SPRING, VIEWPORT_ONCE } from '@/lib/motion';
 
-/* Bespoke interactive visual composition for each stage */
 function StageVisual({ stage }: { stage: ProcessStage['key'] }) {
-  if (stage === 'discover') {
+  if (stage === 'identify') {
     return (
-      <div className="stage-vis stage-vis--discover" aria-hidden="true">
+      <div className="stage-vis" aria-hidden="true">
         <div className="vis-grid-bg" />
         <svg viewBox="0 0 360 230" className="vis-svg">
-          <defs>
-            <linearGradient id="campus-glow" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#27C9D8" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#087DA2" stopOpacity="0.08" />
-            </linearGradient>
-          </defs>
-          {/* Isometric abstract campus blocks */}
-          <polygon points="180,32 250,68 180,104 110,68" fill="url(#campus-glow)" stroke="#8BDCE4" strokeOpacity="0.6" />
-          <polygon points="110,68 180,104 180,152 110,116" fill="rgba(6,54,76,0.75)" stroke="#27C9D8" strokeOpacity="0.4" />
-          <polygon points="250,68 180,104 180,152 250,116" fill="rgba(8,125,162,0.45)" stroke="#27C9D8" strokeOpacity="0.45" />
+          <polygon points="180,32 250,68 180,104 110,68" fill="rgba(199,44,67,0.3)" stroke="#F5EDEE" strokeOpacity="0.55" />
+          <polygon points="110,68 180,104 180,152 110,116" fill="rgba(53,11,22,0.85)" stroke="#C72C43" strokeOpacity="0.5" />
+          <polygon points="250,68 180,104 180,152 250,116" fill="rgba(114,28,44,0.65)" stroke="#C72C43" strokeOpacity="0.55" />
 
-          <polygon points="82,118 124,140 82,162 40,140" fill="rgba(39,201,216,0.22)" stroke="#27C9D8" strokeOpacity="0.55" />
-          <polygon points="40,140 82,162 82,190 40,168" fill="rgba(6,43,59,0.75)" stroke="#27C9D8" strokeOpacity="0.3" />
-          <polygon points="124,140 82,162 82,190 124,168" fill="rgba(28,89,96,0.6)" stroke="#27C9D8" strokeOpacity="0.3" />
+          <polygon points="82,118 124,140 82,162 40,140" fill="rgba(199,44,67,0.22)" stroke="#C72C43" strokeOpacity="0.6" />
+          <polygon points="40,140 82,162 82,190 40,168" fill="rgba(22,9,13,0.9)" stroke="#721C2C" strokeOpacity="0.5" />
+          <polygon points="124,140 82,162 82,190 124,168" fill="rgba(53,11,22,0.85)" stroke="#721C2C" strokeOpacity="0.5" />
 
-          <polygon points="278,122 320,144 278,166 236,144" fill="rgba(39,201,216,0.2)" stroke="#8BDCE4" strokeOpacity="0.5" />
-          <polygon points="236,144 278,166 278,194 236,172" fill="rgba(6,43,59,0.75)" stroke="#27C9D8" strokeOpacity="0.3" />
-          <polygon points="320,144 278,166 278,194 320,172" fill="rgba(28,89,96,0.6)" stroke="#27C9D8" strokeOpacity="0.3" />
+          <polygon points="278,122 320,144 278,166 236,144" fill="rgba(37,217,232,0.16)" stroke="#25D9E8" strokeOpacity="0.55" />
+          <polygon points="236,144 278,166 278,194 236,172" fill="rgba(22,9,13,0.9)" stroke="#25D9E8" strokeOpacity="0.35" />
+          <polygon points="320,144 278,166 278,194 320,172" fill="rgba(53,11,22,0.8)" stroke="#25D9E8" strokeOpacity="0.35" />
 
-          {/* Connecting observation arcs */}
-          <path d="M180 68 Q130 90 82 140" fill="none" stroke="#27C9D8" strokeWidth="1.4" strokeDasharray="4 4" />
-          <path d="M180 68 Q230 92 278 144" fill="none" stroke="#8BDCE4" strokeWidth="1.4" strokeDasharray="4 4" />
+          <path d="M180 68 Q130 90 82 140" fill="none" stroke="#25D9E8" strokeWidth="1.4" strokeDasharray="4 4" />
+          <path d="M180 68 Q230 92 278 144" fill="none" stroke="#C72C43" strokeWidth="1.4" strokeDasharray="4 4" />
 
-          {/* Problem marker pins */}
-          <circle cx="180" cy="68" r="6" fill="#27C9D8" />
-          <circle cx="180" cy="68" r="14" fill="none" stroke="#27C9D8" strokeOpacity="0.6" />
-          <circle cx="82" cy="140" r="4.5" fill="#C9F3F4" />
-          <circle cx="278" cy="144" r="4.5" fill="#C9F3F4" />
+          <circle cx="180" cy="68" r="6" fill="#25D9E8" />
+          <circle cx="180" cy="68" r="14" fill="none" stroke="#25D9E8" strokeOpacity="0.55" />
+          <circle cx="82" cy="140" r="4.5" fill="#F5EDEE" />
+          <circle cx="278" cy="144" r="4.5" fill="#25D9E8" />
         </svg>
         <div className="vis-tag vis-tag--tl">HOSTELS · MOBILITY</div>
         <div className="vis-tag vis-tag--br">ACADEMICS · OPERATIONS</div>
@@ -48,9 +38,9 @@ function StageVisual({ stage }: { stage: ProcessStage['key'] }) {
     );
   }
 
-  if (stage === 'validate') {
+  if (stage === 'research') {
     return (
-      <div className="stage-vis stage-vis--validate" aria-hidden="true">
+      <div className="stage-vis" aria-hidden="true">
         <div className="vis-grid-bg" />
         <div className="validate-cards">
           <div className="val-mini-card">
@@ -71,7 +61,7 @@ function StageVisual({ stage }: { stage: ProcessStage['key'] }) {
               <span className="is-accent" />
             </div>
           </div>
-          <div className="val-mini-card is-bottom">
+          <div className="val-mini-card">
             <span className="val-mini-card__label">VERIFIED ROOT CAUSE</span>
             <strong>Observation → Evidence</strong>
           </div>
@@ -82,61 +72,52 @@ function StageVisual({ stage }: { stage: ProcessStage['key'] }) {
 
   if (stage === 'develop') {
     return (
-      <div className="stage-vis stage-vis--develop" aria-hidden="true">
+      <div className="stage-vis" aria-hidden="true">
         <div className="vis-grid-bg" />
-        <div className="develop-morph">
-          <div className="dev-node dev-node--problem">
-            <span>PROBLEM</span>
-            <b>Validated Gap</b>
+        <div className="develop-stack">
+          <div className="dev-item">
+            <span>01 · REQUIRED</span>
+            <strong>Pitch Deck · 8–10 Slides</strong>
           </div>
-          <div className="dev-bridge">
-            <span className="dev-bridge__line" />
-            <span className="dev-bridge__spark">
-              <Sparkles size={14} />
-            </span>
+          <div className="dev-item">
+            <span>02 · REQUIRED</span>
+            <strong>Supporting Doc · Less than 10 MB</strong>
           </div>
-          <div className="dev-node dev-node--solution">
-            <span>SOLUTION</span>
-            <b>Actionable Model</b>
+          <div className="dev-item is-optional">
+            <span>03 · OPTIONAL</span>
+            <strong>Prototype or Demo</strong>
           </div>
-        </div>
-        <div className="dev-format-strip">
-          <span>Product</span>
-          <span>Service</span>
-          <span>Model</span>
-          <span>Physical</span>
-          <span>Process</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="stage-vis stage-vis--present" aria-hidden="true">
+    <div className="stage-vis" aria-hidden="true">
       <div className="vis-grid-bg" />
       <div className="present-deck">
         <div className="p-layer p-layer--3" />
         <div className="p-layer p-layer--2" />
         <div className="p-layer p-layer--1">
           <div className="p-layer__top">
-            <span>PITCH DECK</span>
-            <span>ONLINE FINAL</span>
+            <span>EVALUATION PIPELINE</span>
+            <span>ONLINE</span>
           </div>
           <div className="p-stat-row">
             <div>
               <CalendarDays size={13} />
-              <strong>8 JAN 2027</strong>
-              <small>Deadline</small>
+              <strong>10 JAN</strong>
+              <small>Submit</small>
             </div>
             <div>
               <Users size={13} />
-              <strong>TOP 15</strong>
-              <small>Shortlisted</small>
+              <strong>16 JAN</strong>
+              <small>Semi-Final</small>
             </div>
             <div>
               <MonitorPlay size={13} />
-              <strong>LIVE</strong>
-              <small>Evaluation</small>
+              <strong>17 JAN</strong>
+              <small>Final (Top 10)</small>
             </div>
           </div>
         </div>
@@ -155,13 +136,13 @@ export function ProcessSection() {
       <div className="wrap">
         <div className="process-journey__head">
           <motion.div
-            className="section-index"
+            className="section-index is-dark"
             initial={{ opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.55, ease: MOTION_EASE.expo }}
           >
-            <span className="section-index__num">03</span>
+            <span className="section-index__num">02</span>
             <span className="section-index__line" />
             <span className="section-index__label">HOW IT WORKS</span>
           </motion.div>
@@ -173,9 +154,9 @@ export function ProcessSection() {
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.78, ease: MOTION_EASE.expo, delay: 0.06 }}
             >
-              From campus problem
+              From submission on 10 Jan
               <br />
-              <span>to real-world solution.</span>
+              <span>to the final on 17 Jan.</span>
             </motion.h2>
 
             <motion.p
@@ -184,14 +165,13 @@ export function ProcessSection() {
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.7, ease: MOTION_EASE.apple, delay: 0.14 }}
             >
-              Four stages. One challenge. Identify a problem within your college, understand its
-              underlying causes, develop a meaningful solution and present your idea to the Startup
-              Grind evaluation panel.
+              Submissions close on 10 January 2027, followed by shortlisting on 12 January, live
+              Semi-Finals on 16 January, and the Final Online Pitch for the Top 10 teams on 17
+              January.
             </motion.p>
           </div>
         </div>
 
-        {/* Interconnected 4-stage node progression path */}
         <div className="journey-path-wrap">
           <div className="journey-path-track" aria-hidden="true">
             <motion.div
@@ -233,18 +213,16 @@ export function ProcessSection() {
           </div>
         </div>
 
-        {/* Coordinated 3D Stage Experience Panel */}
         <div className="journey-stage-shell">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.number}
               className="journey-stage-panel"
-              initial={{ opacity: 0, y: 28, rotateX: 6, filter: 'blur(8px)' }}
+              initial={{ opacity: 0, y: 26, rotateX: 6, filter: 'blur(8px)' }}
               animate={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -22, rotateX: -5, filter: 'blur(6px)' }}
-              transition={{ duration: 0.52, ease: MOTION_EASE.expo }}
+              exit={{ opacity: 0, y: -20, rotateX: -5, filter: 'blur(6px)' }}
+              transition={{ duration: 0.5, ease: MOTION_EASE.expo }}
             >
-              {/* Left Info Column */}
               <div className="journey-stage-info">
                 <div className="journey-stage-badge">
                   <span>STAGE {current.number} / 04</span>
@@ -296,7 +274,6 @@ export function ProcessSection() {
                 )}
               </div>
 
-              {/* Right Bespoke Stage Visual */}
               <div className="journey-stage-visual">
                 <StageVisual stage={current.key} />
               </div>

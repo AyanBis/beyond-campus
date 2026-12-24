@@ -1,7 +1,8 @@
 /**
- * Central configuration for BEYOND CAMPUS external links and verified event data.
- * All external URLs remain intentional placeholders until official links are confirmed.
- * Do NOT fabricate URLs, dates, judges, partners, cash prizes, slide limits, or file formats.
+ * Central configuration for HACK YOUR CAMPUS external links and verified event data.
+ * Organiser: Startup Grind KIIT (official chapter initiative).
+ * All external URLs remain intentional placeholders until officially confirmed.
+ * Do NOT fabricate URLs, sponsors, judges, cash prizes, criteria weights, or file formats.
  */
 
 export const EXTERNAL_LINKS = {
@@ -11,6 +12,7 @@ export const EXTERNAL_LINKS = {
   STARTUP_GRIND_GLOBAL_URL: null as string | null,
   DISCORD_INVITE_URL: null as string | null,
   PITCH_SUBMISSION_URL: null as string | null,
+  PROTOTYPE_SUBMISSION_URL: null as string | null,
   OFFICIAL_EVENT_EMAIL: null as string | null,
   INSTAGRAM_URL: null as string | null,
   LINKEDIN_URL: null as string | null,
@@ -19,35 +21,55 @@ export const EXTERNAL_LINKS = {
 export type ExternalLinkKey = keyof typeof EXTERNAL_LINKS;
 
 export const EVENT_META = {
-  name: 'BEYOND CAMPUS',
-  tagline: 'Every Campus Has Problems. Every Problem Has Potential.',
-  organiser: 'Startup Grind KIIT',
+  name: 'HACK YOUR CAMPUS',
+  statement: 'YOUR CAMPUS • YOUR PROBLEM • YOUR SOLUTION',
+  heroDescription:
+    "The best ideas don't come from classrooms. They come from the everyday struggles we walk past.",
+  organiser: 'STARTUP GRIND KIIT',
+  organiserLabel: 'Startup Grind KIIT',
   location: 'KIIT Bhubaneswar, IN · 100% Online Across India',
-  deadlineShort: '08 JAN 2027',
-  deadlineDay: '08',
+  eventDatesShort: '16–17 JAN 2027',
+  eventDatesFull: '16–17 January 2027',
+  deadlineShort: '10 JAN 2027',
+  deadlineDay: '10',
   deadlineMonth: 'JAN',
   deadlineYear: '2027',
-  deadlineFull: '8 January 2027',
-  shortlistCount: 15,
+  deadlineFull: '10 January 2027',
+  shortlistDate: '12 January 2027',
+  semiFinalDate: '16 January 2027',
+  finalDate: '17 January 2027',
+  finalistCount: 10,
   maxTeamSize: 4,
   format: 'Completely Online',
   eligibility: 'College students across India',
+  pitchDeckSlides: '8–10 Slides',
+  supportingDocLimit: 'Less than 10 MB',
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'About', href: '#about' },
   { label: 'Challenge', href: '#challenge' },
-  { label: 'Process', href: '#process' },
-  { label: 'Pitch Deck', href: '#submission' },
+  { label: 'How It Works', href: '#process' },
+  { label: 'Submissions', href: '#submission' },
   { label: 'Evaluation', href: '#evaluation' },
-  { label: 'Rewards', href: '#rewards' },
   { label: 'Timeline', href: '#timeline' },
+  { label: 'Rewards', href: '#rewards' },
   { label: 'FAQ', href: '#faq' },
 ] as const;
 
-export const NARRATIVE_PHASES = ['DISCOVER', 'VALIDATE', 'DEVELOP', 'PRESENT'] as const;
+export const NARRATIVE_PHASES = ['IDENTIFY', 'RESEARCH', 'DEVELOP', 'SUBMIT & PRESENT'] as const;
 
-/* ─── 02 · THE CHALLENGE (Concrete 3D Flip Cards) ─── */
+/* ─── 01 · MERGED ABOUT & CHALLENGE (8 Participant Expectations + 3 Interactive Cards) ─── */
+export const CHALLENGE_EXPECTATIONS = [
+  'Observe your own college campus closely.',
+  'Identify a genuine problem faced by students, faculty or the campus community.',
+  'Research the root cause and understand its real-world impact.',
+  'Validate that the problem actually exists with grounded evidence.',
+  'Develop a practical and innovative solution.',
+  'Create an 8–10 slide pitch deck explaining the problem and solution.',
+  'Submit required materials before 10 January 2027.',
+  'Present your solution live online if shortlisted.',
+] as const;
+
 export interface ChallengeFlip {
   id: string;
   index: string;
@@ -66,11 +88,11 @@ export const CHALLENGE_FLIPS: ChallengeFlip[] = [
     id: 'identify',
     index: '01',
     title: 'IDENTIFY THE PROBLEM',
-    headline: 'Find something that needs fixing.',
+    headline: 'Find something real inside your campus.',
     shortDesc:
-      'Look closely at your college campus. Identify an existing problem affecting students, faculty, administration or campus operations.',
+      'Not a generic startup pitch. Observe your own college and pinpoint a genuine issue affecting students, faculty or campus operations.',
     detailDesc:
-      'Choose a real, observable challenge rather than an imaginary scenario. Possible areas of exploration include:',
+      'Choose a real, observable challenge rather than an imaginary scenario. Areas to explore:',
     listHeading: 'AREAS OF EXPLORATION',
     items: [
       'Hostel facilities and student accommodation',
@@ -81,18 +103,18 @@ export const CHALLENGE_FLIPS: ChallengeFlip[] = [
       'Accessibility and student convenience',
       'Campus infrastructure and resource utilisation',
     ],
-    expectedOutput: 'A clearly defined problem and an explanation of why it matters.',
+    expectedOutput: 'A clearly defined campus problem and why it matters.',
     illustrationKey: 'identify',
   },
   {
     id: 'research',
     index: '02',
     title: 'RESEARCH & VALIDATE',
-    headline: 'Understand the problem before solving it.',
+    headline: 'Prove the problem before pitching.',
     shortDesc:
-      'Investigate the causes of the problem, identify the people affected and collect supporting evidence.',
+      'Investigate the root cause, identify who is affected and gather evidence confirming the problem is real and worth solving.',
     detailDesc:
-      'Back your observation with grounded evidence instead of assumptions. Possible research methods include:',
+      'Support your problem statement with grounded evidence rather than assumptions:',
     listHeading: 'POSSIBLE RESEARCH METHODS',
     items: [
       'Student surveys',
@@ -101,18 +123,18 @@ export const CHALLENGE_FLIPS: ChallengeFlip[] = [
       'Existing reports and data',
       'Feedback from affected individuals',
     ],
-    expectedOutput: 'Evidence that the problem is genuine, relevant and worth solving.',
+    expectedOutput: 'Evidence that the problem exists and affects your campus community.',
     illustrationKey: 'research',
   },
   {
     id: 'solution',
     index: '03',
     title: 'DEVELOP YOUR SOLUTION',
-    headline: 'Turn your findings into something actionable.',
+    headline: 'Turn findings into practical action.',
     shortDesc:
-      'Propose an innovative and practical solution that directly addresses the identified problem.',
+      'Design a practical, innovative solution that directly tackles the root cause and clearly demonstrates how it could work.',
     detailDesc:
-      'Explain how it would work, who would benefit, what resources it would require and how it could realistically be implemented. Possible formats:',
+      'Your solution does not have to be software. Possible formats include:',
     listHeading: 'POSSIBLE SOLUTION FORMATS',
     items: [
       'Technology-based product',
@@ -121,16 +143,15 @@ export const CHALLENGE_FLIPS: ChallengeFlip[] = [
       'Physical innovation',
       'Improved campus process',
     ],
-    expectedOutput:
-      'A developed solution with an implementation approach and measurable potential impact.',
+    expectedOutput: 'A clear solution with an implementation plan and potential impact.',
     illustrationKey: 'solution',
   },
 ];
 
-/* ─── 03 · HOW IT WORKS / INTERCONNECTED 4-STAGE JOURNEY ─── */
+/* ─── 02 · HOW IT WORKS (4 Clear Stages: Submission vs Semi-Final vs Final) ─── */
 export interface ProcessStage {
   number: string;
-  key: 'discover' | 'validate' | 'develop' | 'present';
+  key: 'identify' | 'research' | 'develop' | 'present';
   title: string;
   headline: string;
   description: string;
@@ -145,12 +166,12 @@ export interface ProcessStage {
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     number: '01',
-    key: 'discover',
-    title: 'DISCOVER',
-    headline: 'Find a problem worth solving.',
+    key: 'identify',
+    title: 'IDENTIFY',
+    headline: 'Explore your college campus.',
     description:
-      'Explore your college environment and identify a genuine challenge affecting students, faculty or campus operations.',
-    listLabel: 'POSSIBLE PROBLEM CATEGORIES',
+      'Identify a genuine problem affecting students, faculty or the campus community.',
+    listLabel: 'WHERE TO LOOK',
     listItems: [
       'Hostel and accommodation',
       'Transportation and mobility',
@@ -160,72 +181,105 @@ export const PROCESS_STAGES: ProcessStage[] = [
       'Campus infrastructure',
       'Accessibility and student convenience',
     ],
-    expectedOutcome:
-      'A clearly defined campus problem, its affected stakeholders and why it deserves attention.',
+    expectedOutcome: 'A real, specific campus problem grounded in everyday experience.',
   },
   {
     number: '02',
-    key: 'validate',
-    title: 'VALIDATE',
-    headline: 'Research before you propose.',
+    key: 'research',
+    title: 'RESEARCH',
+    headline: 'Investigate the root cause.',
     description:
-      'Investigate the problem rather than relying on assumptions. Understand its root causes, identify the people affected and gather evidence that demonstrates its significance.',
-    listLabel: 'RESEARCH METHODS',
+      'Understand the problem’s impact and validate it through research and observations.',
+    listLabel: 'VALIDATION METHODS',
     listItems: [
       'Student surveys',
       'Interviews',
       'Campus observations',
       'Stakeholder discussions',
-      'Secondary research',
+      'Existing reports and data',
     ],
-    expectedOutcome: 'A validated problem statement supported by research and evidence.',
+    expectedOutcome: 'A validated problem statement backed by real campus evidence.',
   },
   {
     number: '03',
     key: 'develop',
     title: 'DEVELOP',
-    headline: 'Build a solution that makes sense.',
+    headline: 'Develop a practical solution.',
     description:
-      'Translate your findings into an innovative, practical and implementable solution.',
-    listLabel: 'WHAT TO DEMONSTRATE',
+      'Build your solution around what you discovered. Create your pitch deck, supporting document and optional prototype.',
+    listLabel: 'REQUIRED & OPTIONAL MATERIALS',
     listItems: [
-      'How the solution works',
-      'Who benefits',
-      'What resources are required',
-      'How implementation will happen',
-      'What makes it different',
-      'What impact it could create',
+      'Pitch deck (8–10 slides)',
+      'Supporting document (less than 10 MB)',
+      'Optional prototype or demonstration',
     ],
-    secondaryLabel: 'IT DOES NOT HAVE TO BE SOFTWARE',
-    secondaryItems: [
-      'Technology-based product',
-      'Service',
-      'Business model',
-      'Physical innovation',
-      'Process improvement',
-    ],
-    expectedOutcome: 'A well-developed solution with a clear implementation strategy.',
+    secondaryLabel: 'POSSIBLE SOLUTION FORMATS',
+    secondaryItems: ['Product', 'Service', 'Business Model', 'Physical', 'Process'],
+    expectedOutcome: 'Complete submission package ready before 10 January 2027.',
   },
   {
     number: '04',
     key: 'present',
-    title: 'PRESENT',
-    headline: 'Make your idea impossible to overlook.',
+    title: 'SUBMIT & PRESENT',
+    headline: 'Submit, shortlist, semi-final, final.',
     description:
-      'Convert your research and solution into a compelling pitch deck. Clearly communicate the problem, supporting evidence, proposed solution, feasibility and expected impact.',
-    listLabel: 'KEY SUBMISSION FACTS',
+      'Submit your materials by 10 January 2027. Submitted ideas undergo evaluation and shortlisting (12 Jan). Shortlisted teams progress through live online rounds on 16 and 17 January.',
+    listLabel: 'PROGRESSION GATES',
     listItems: [
-      'Submission deadline: 8 January 2027',
-      'Shortlisting: Top 15 teams',
-      'Final round: Online pitching and evaluation',
+      '10 Jan 2027 — Submission closes',
+      '12 Jan 2027 — Semi-final shortlist announced',
+      '16 Jan 2027 — Semi-Final online round (organising panel)',
+      '17 Jan 2027 — Final Online Pitch (Top 10 teams to external judges)',
     ],
-    note: 'No mandatory slide limit, file-size limit or presentation duration is imposed beyond presenting a clear, complete pitch deck.',
-    expectedOutcome:
-      'A complete pitch deck submitted for evaluation and an opportunity to pitch to the evaluation panel if shortlisted.',
+    note: 'Not all submissions advance to live pitching. Only the Top 10 teams from the semi-final qualify for the final round on 17 January.',
+    expectedOutcome: 'Top 10 teams pitch live to external judges on 17 January 2027.',
   },
 ];
 
-/* ─── 04 · PITCH DECK REQUIREMENTS (8 Recommended Slides) ─── */
+/* ─── 03 · SUBMISSION REQUIREMENTS (Pitch Deck + Supporting Doc + Optional Prototype) ─── */
+export interface SubmissionDeliverable {
+  index: string;
+  tag: 'REQUIRED' | 'OPTIONAL';
+  title: string;
+  spec: string;
+  description: string;
+  note: string;
+  iconKey: 'deck' | 'doc' | 'proto';
+}
+
+export const SUBMISSION_DELIVERABLES: SubmissionDeliverable[] = [
+  {
+    index: '01',
+    tag: 'REQUIRED',
+    title: 'Pitch Deck',
+    spec: '8–10 SLIDES',
+    description:
+      'Minimum 8 slides, maximum 10 slides. Clearly explain the campus problem, supporting research, affected stakeholders, proposed solution, feasibility and potential impact.',
+    note: 'File format & upload link will be confirmed when the submission portal opens.',
+    iconKey: 'deck',
+  },
+  {
+    index: '02',
+    tag: 'REQUIRED',
+    title: 'Supporting Document',
+    spec: '< 10 MB',
+    description:
+      'Attach your research backing, survey insights, observations or supplementary notes to strengthen your submission. File size must be strictly less than 10 MB.',
+    note: 'No additional file format restrictions are confirmed yet.',
+    iconKey: 'doc',
+  },
+  {
+    index: '03',
+    tag: 'OPTIONAL',
+    title: 'Prototype / Demo',
+    spec: 'OPTIONAL',
+    description:
+      'Participants may additionally submit a prototype or demonstration of their proposed solution. A dedicated prototype submission area will be provided once the portal launches.',
+    note: 'Optional unless organisers subsequently announce otherwise.',
+    iconKey: 'proto',
+  },
+];
+
 export interface DeckSlide {
   number: string;
   label: string;
@@ -250,7 +304,7 @@ export const DECK_SLIDES: DeckSlide[] = [
     number: '02',
     label: 'SLIDE 02',
     title: 'Background and Research',
-    purpose: 'Show the evidence that proves you investigated the issue thoroughly.',
+    purpose: 'Show the evidence proving you investigated the issue thoroughly.',
     include: [
       'Survey results, interviews or campus observations',
       'Relevant existing reports or data',
@@ -260,7 +314,7 @@ export const DECK_SLIDES: DeckSlide[] = [
   {
     number: '03',
     label: 'SLIDE 03',
-    title: 'Target Users and Affected Stakeholders',
+    title: 'Target Users & Stakeholders',
     purpose: 'Identify every group directly or indirectly impacted by the problem.',
     include: [
       'Primary users experiencing the issue (students, faculty, staff)',
@@ -272,7 +326,7 @@ export const DECK_SLIDES: DeckSlide[] = [
     number: '04',
     label: 'SLIDE 04',
     title: 'Root Cause Analysis',
-    purpose: 'Demonstrate that you understand why the problem exists—not just its symptoms.',
+    purpose: 'Demonstrate why the problem exists—not just its visible symptoms.',
     include: [
       'Underlying operational, behavioural or structural causes',
       'Why existing workarounds fall short',
@@ -294,7 +348,7 @@ export const DECK_SLIDES: DeckSlide[] = [
     number: '06',
     label: 'SLIDE 06',
     title: 'How Your Solution Works',
-    purpose: 'Walk the panel through the user experience or operating workflow.',
+    purpose: 'Walk evaluators through the user experience or operating workflow.',
     include: [
       'Step-by-step flow of how users interact with the solution',
       'Key components, tools or activities involved',
@@ -309,70 +363,114 @@ export const DECK_SLIDES: DeckSlide[] = [
     include: [
       'Resources, approvals or partnerships realistically needed',
       'Phased rollout or pilot approach on campus',
-      'Potential risks or constraints and how you address them',
+      'Risks or constraints and how you address them',
     ],
   },
   {
     number: '08',
     label: 'SLIDE 08',
-    title: 'Expected Impact and Scalability',
-    purpose: 'Articulate what meaningfully changes if the solution is implemented.',
+    title: 'Expected Impact & Scalability',
+    purpose: 'Articulate what meaningfully changes if the solution succeeds.',
     include: [
-      'Measurable benefits for students, faculty or campus operations',
+      'Measurable benefits for students, faculty or operations',
       'How success would be tracked',
-      'Whether the solution could apply to other campuses across India',
+      'Potential to apply beyond one campus across India',
     ],
   },
 ];
 
-/* ─── 05 · EVALUATION RUBRIC (Exact Weights = 100%) ─── */
-export interface Criterion {
-  id: string;
-  name: string;
-  pct: number;
-  note: string;
+/* ─── 04 · EVALUATION ROUNDS (No Invented Scoring Weights) ─── */
+export interface EvaluationStage {
+  round: string;
+  title: string;
+  date: string;
+  panel: string;
+  summary: string;
+  outcome: string;
+  highlight?: boolean;
 }
 
-export const JUDGING_CRITERIA: Criterion[] = [
+export const EVALUATION_STAGES: EvaluationStage[] = [
   {
-    id: 'problem',
-    name: 'Problem identification',
-    pct: 20,
-    note: 'Clarity, authenticity and relevance of the campus problem.',
+    round: 'ROUND 01',
+    title: 'Initial Submission Review',
+    date: '10–12 JAN 2027',
+    panel: 'Organising Evaluation Panel',
+    summary:
+      'Submitted pitch decks (8–10 slides), supporting documents (less than 10 MB) and optional prototypes are reviewed for problem clarity, validation and solution practicality.',
+    outcome: 'Semi-final shortlist announced on 12 January 2027.',
   },
   {
-    id: 'research',
-    name: 'Research and validation',
-    pct: 15,
-    note: 'Depth of evidence and understanding of those affected.',
+    round: 'ROUND 02',
+    title: 'Semi-Final Evaluation',
+    date: '16 JAN 2027',
+    panel: 'Organising Evaluation Panel',
+    summary:
+      'Shortlisted teams present their solutions in a live online evaluation session. The organising panel assesses presentations to narrow the field.',
+    outcome: 'Top 10 finalist teams selected for the Final Round.',
   },
   {
-    id: 'innovation',
-    name: 'Innovation',
-    pct: 20,
-    note: 'Originality and creative strength of the proposed solution.',
-  },
-  {
-    id: 'feasibility',
-    name: 'Feasibility',
-    pct: 20,
-    note: 'Practicality of execution within realistic constraints.',
-  },
-  {
-    id: 'impact',
-    name: 'Potential impact',
-    pct: 15,
-    note: 'Scale and significance of the change the solution enables.',
-  },
-  {
-    id: 'pitch',
-    name: 'Pitch quality',
-    pct: 10,
-    note: 'Structure, clarity and storytelling of the pitch deck.',
+    round: 'FINAL ROUND',
+    title: 'Final Online Pitch',
+    date: '17 JAN 2027',
+    panel: 'External Judging Panel',
+    summary:
+      'The Top 10 qualifying teams pitch their solutions live online to external judges. The event concludes following external evaluation.',
+    outcome: 'Top 10 teams evaluated independently by external judges.',
+    highlight: true,
   },
 ];
 
-/* ─── 06 · REWARDS (Confirmed Only) ─── */
+/* ─── 05 · COMPLETE EVENT TIMELINE (Exact Dates: 10, 12, 16, 17 Jan 2027) ─── */
+export interface TimelineMilestone {
+  id: string;
+  stage: string;
+  date: string;
+  status: 'active' | 'upcoming' | 'finale';
+  title: string;
+  description: string;
+}
+
+export const TIMELINE_MILESTONES: TimelineMilestone[] = [
+  {
+    id: 'submission',
+    stage: 'STAGE 01',
+    date: '10 JANUARY 2027',
+    status: 'active',
+    title: 'Pitch Deck Submission Closes',
+    description:
+      'All required submission materials (8–10 slide pitch deck, supporting document strictly less than 10 MB, plus optional prototype) must be submitted before the deadline.',
+  },
+  {
+    id: 'shortlist',
+    stage: 'STAGE 02',
+    date: '12 JANUARY 2027',
+    status: 'upcoming',
+    title: 'Semi-Final Shortlist Announced',
+    description:
+      'The submitted pitch decks are evaluated and teams shortlisted for the semi-final round are announced.',
+  },
+  {
+    id: 'semifinal',
+    stage: 'STAGE 03',
+    date: '16 JANUARY 2027',
+    status: 'upcoming',
+    title: 'Semi-Final Round',
+    description:
+      'Shortlisted teams present their solutions in an online evaluation session. The organising evaluation panel selects the final 10 teams.',
+  },
+  {
+    id: 'final',
+    stage: 'STAGE 04',
+    date: '17 JANUARY 2027',
+    status: 'finale',
+    title: 'Final Online Pitch',
+    description:
+      'The final 10 teams present their solutions to external judges. The event concludes after the external evaluation.',
+  },
+];
+
+/* ─── 06 · REWARDS (Confirmed Only + Future Sponsor Slots) ─── */
 export interface RewardItem {
   index: string;
   title: string;
@@ -385,10 +483,10 @@ export interface RewardItem {
 export const REWARDS: RewardItem[] = [
   {
     index: '01',
-    title: 'Certificates',
+    title: 'Participation Certificates',
     tag: 'CONFIRMED',
     description:
-      'Official certificates recognising participation and achievement in the Beyond Campus challenge.',
+      'Official participation certificates from Startup Grind KIIT recognising your work in Hack Your Campus.',
     confirmed: true,
     iconKey: 'award',
   },
@@ -397,7 +495,7 @@ export const REWARDS: RewardItem[] = [
     title: 'Startup Grind Community Access',
     tag: 'CONFIRMED',
     description:
-      'Access to the Startup Grind community with opportunities to learn, share and collaborate.',
+      'Access to the Startup Grind community to continue learning, collaborating and sharing ideas.',
     confirmed: true,
     iconKey: 'network',
   },
@@ -406,71 +504,22 @@ export const REWARDS: RewardItem[] = [
     title: 'Networking Opportunities',
     tag: 'CONFIRMED',
     description:
-      'Opportunities to connect with student builders, peers and the broader Startup Grind ecosystem.',
+      'Connect with fellow student builders and access the broader Startup Grind network.',
     confirmed: true,
     iconKey: 'users',
   },
   {
     index: '04',
-    title: 'Additional Prizes & Partner Benefits',
+    title: 'Additional Rewards & Cash Prizes',
     tag: 'TO BE ANNOUNCED',
     description:
-      'Cash prizes and additional partner benefits will be announced following partnership and funding confirmations.',
+      'Additional rewards and cash prizes will be revealed following partnership and sponsorship confirmations.',
     confirmed: false,
     iconKey: 'sparkles',
   },
 ];
 
-/* ─── 07 · TIMELINE (Confirmed Deadline Only) ─── */
-export interface TimelineMilestone {
-  id: string;
-  date: string;
-  status: 'active' | 'upcoming';
-  phase: string;
-  title: string;
-  description: string;
-}
-
-export const TIMELINE_MILESTONES: TimelineMilestone[] = [
-  {
-    id: 'deadline',
-    date: '8 JANUARY 2027',
-    status: 'active',
-    phase: 'CONFIRMED DEADLINE',
-    title: 'Pitch Deck Submission Closes',
-    description:
-      'Final date for individuals and teams (1–4 participants) to submit their researched pitch deck online.',
-  },
-  {
-    id: 'evaluation',
-    date: 'DATE TO BE ANNOUNCED',
-    status: 'upcoming',
-    phase: 'REVIEW PHASE',
-    title: 'Evaluation & Shortlisting',
-    description:
-      'All eligible submissions are evaluated against the 100-point rubric to shortlist the top 15 teams.',
-  },
-  {
-    id: 'shortlist',
-    date: 'DATE TO BE ANNOUNCED',
-    status: 'upcoming',
-    phase: 'SELECTION',
-    title: 'Top 15 Finalists Announced',
-    description:
-      'Shortlisted teams receive confirmation and instructions for the online pitching round.',
-  },
-  {
-    id: 'finale',
-    date: 'DATE TO BE ANNOUNCED',
-    status: 'upcoming',
-    phase: 'LIVE ONLINE ROUND',
-    title: 'Online Pitching & Evaluation',
-    description:
-      'The 15 shortlisted teams pitch their solutions live online to the Startup Grind evaluation panel.',
-  },
-];
-
-/* ─── 08 · FAQ ─── */
+/* ─── 07 · COMPLETE 17-ITEM FAQ ─── */
 export interface FaqItem {
   q: string;
   a: string;
@@ -478,35 +527,71 @@ export interface FaqItem {
 
 export const FAQS: FaqItem[] = [
   {
-    q: 'Who can participate in Beyond Campus?',
+    q: 'What is HACK YOUR CAMPUS?',
+    a: 'HACK YOUR CAMPUS is an online campus innovation challenge organised by Startup Grind KIIT. Participants identify a real problem inside their own college, research and validate it, develop a practical solution and pitch it online.',
+  },
+  {
+    q: 'Who can participate?',
     a: 'College students across India from all disciplines are eligible to participate.',
   },
   {
-    q: 'Can I participate individually or in a team?',
-    a: 'Both are welcome. You can participate individually or form a team of 1 to 4 participants.',
+    q: 'Is this an individual or team event?',
+    a: 'Both. You may participate individually or as part of a team.',
   },
   {
-    q: 'Is the challenge completely online?',
-    a: 'Yes. Registration, pitch deck submissions, shortlisting communication and the final pitching and evaluation round are conducted online.',
+    q: 'What is the permitted team size?',
+    a: 'Teams can have 1 to 4 participants.',
   },
   {
-    q: 'Does my solution have to be a software product or working prototype?',
-    a: 'No. Solutions can be a technology-based product, service, business model, physical innovation or improved campus process. A working prototype is not required; you submit a researched pitch deck.',
+    q: 'What kind of problem should participants identify?',
+    a: 'A genuine, observable problem within your own college campus affecting students, faculty, administration or everyday campus operations—not a generic or imaginary startup idea.',
   },
   {
-    q: 'What should our pitch deck cover?',
-    a: 'The recommended structure covers: Problem Statement, Background and Research, Target Users and Affected Stakeholders, Root Cause Analysis, Proposed Solution, How Your Solution Works, Feasibility and Implementation, and Expected Impact and Scalability.',
+    q: 'Is the event completely online?',
+    a: 'Yes. Registration, submission, evaluation, shortlisting, the semi-final round (16 January 2027) and the final online pitch (17 January 2027) are all conducted online.',
   },
   {
-    q: 'Is there a mandatory slide limit or file format?',
-    a: 'No mandatory slide count or file format has been confirmed yet. Official submission instructions will be published when registration and submission portals open.',
+    q: 'What is the submission deadline?',
+    a: 'All required submission materials must be submitted by 10 January 2027.',
   },
   {
-    q: 'When is the pitch deck submission deadline?',
-    a: 'The confirmed submission deadline is 8 January 2027. Evaluation, shortlisting and final-round dates will be announced later.',
+    q: 'What must be submitted?',
+    a: 'A pitch deck (8–10 slides) and a supporting document strictly less than 10 MB. A prototype or demonstration may also be submitted optionally.',
   },
   {
-    q: 'What rewards are confirmed right now?',
-    a: 'Confirmed benefits include certificates, Startup Grind community access and networking opportunities. Additional cash prizes and partner benefits will be announced following partnership and funding confirmations.',
+    q: 'What is the pitch deck slide limit?',
+    a: 'Minimum 8 slides and maximum 10 slides.',
+  },
+  {
+    q: 'What is the supporting document file-size limit?',
+    a: 'The supporting document must be strictly less than 10 MB.',
+  },
+  {
+    q: 'Is a prototype mandatory?',
+    a: 'No. Submitting a prototype or demonstration is optional unless the organisers announce otherwise.',
+  },
+  {
+    q: 'When will shortlisted teams be announced?',
+    a: 'The semi-final shortlist will be announced on 12 January 2027.',
+  },
+  {
+    q: 'What happens on 16 January?',
+    a: 'Shortlisted teams present their solutions online in the Semi-Final Round. The organising evaluation panel assesses presentations and selects the final 10 teams.',
+  },
+  {
+    q: 'What happens on 17 January?',
+    a: 'The final 10 teams present their solutions live online to external judges in the Final Online Pitch. The event concludes after external evaluation.',
+  },
+  {
+    q: 'How many teams will reach the final?',
+    a: 'Only the Top 10 teams qualify from the semi-final round for the Final Online Pitch on 17 January 2027.',
+  },
+  {
+    q: 'What rewards are currently confirmed?',
+    a: 'Confirmed rewards include participation certificates, access to the Startup Grind community, and networking opportunities with access to the Startup Grind network.',
+  },
+  {
+    q: 'Will additional prizes be announced?',
+    a: 'Additional rewards and cash prizes are to be announced following partnership and sponsorship confirmations.',
   },
 ];

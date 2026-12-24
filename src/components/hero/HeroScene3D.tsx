@@ -32,9 +32,11 @@ const FRAGMENT_SHADER = `
     float fade = smoothstep(0.52, 0.08, dist);
     float pulse = 0.5 + 0.5 * sin(dist * 14.0 - uTime * 1.4);
 
-    vec3 deepColor = vec3(0.03, 0.49, 0.64);
-    vec3 cyanColor = vec3(0.15, 0.79, 0.85);
-    vec3 col = mix(deepColor, cyanColor, clamp(vElevation * 2.5 + pulse * 0.45, 0.0, 1.0));
+    vec3 deepColor = vec3(0.45, 0.11, 0.17);
+    vec3 cyanColor = vec3(0.15, 0.85, 0.91);
+    vec3 redColor = vec3(0.78, 0.17, 0.26);
+    vec3 mixed = mix(deepColor, redColor, clamp(vElevation * 2.2 + 0.35, 0.0, 1.0));
+    vec3 col = mix(mixed, cyanColor, clamp(pulse * 0.42, 0.0, 1.0));
 
     float alpha = (line * 0.55 + pulse * 0.08) * fade * 0.85;
     gl_FragColor = vec4(col, alpha);
@@ -81,23 +83,32 @@ export function HeroScene3D() {
       0.1,
       100
     );
-    camera.position.set(0, 1.6, isMobile ? 9.8 : 8.4);
+    const getTargetZ = () => {
+      const w = container.clientWidth;
+      const h = Math.max(container.clientHeight, 1);
+      const aspect = w / h;
+      if (w < 640 || aspect < 0.8) return 10.6;
+      if (w < 1024) return 9.4;
+      return 8.4;
+    };
+    let baseZ = getTargetZ();
+    camera.position.set(0, 1.6, baseZ);
 
-    // Lighting system inspired by cyan/aqua reflections over deep navy
-    const ambient = new THREE.AmbientLight(0x8bdce4, 0.55);
+    // Atmospheric crimson + electric cyan lighting
+    const ambient = new THREE.AmbientLight(0xc72c43, 0.48);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xc9f3f4, 1.85);
+    const keyLight = new THREE.DirectionalLight(0xf5edee, 1.75);
     keyLight.position.set(5, 7, 6);
     scene.add(keyLight);
 
-    const cyanPoint = new THREE.PointLight(0x27c9d8, 4.2, 18);
+    const cyanPoint = new THREE.PointLight(0x25d9e8, 4.0, 18);
     cyanPoint.position.set(-2.5, 2.2, 3.2);
     scene.add(cyanPoint);
 
-    const tealBack = new THREE.PointLight(0x087da2, 3.4, 16);
-    tealBack.position.set(3.2, -1.6, -2.5);
-    scene.add(tealBack);
+    const crimsonBack = new THREE.PointLight(0xc72c43, 4.6, 18);
+    crimsonBack.position.set(3.2, -1.6, -2.5);
+    scene.add(crimsonBack);
 
     const world = new THREE.Group();
     scene.add(world);
@@ -107,32 +118,32 @@ export function HeroScene3D() {
     world.add(cluster);
 
     const blockMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0b4b63,
-      emissive: 0x042533,
-      emissiveIntensity: 0.45,
-      metalness: 0.35,
-      roughness: 0.16,
-      transmission: 0.35,
+      color: 0x350b16,
+      emissive: 0x250b12,
+      emissiveIntensity: 0.5,
+      metalness: 0.38,
+      roughness: 0.18,
+      transmission: 0.25,
       thickness: 0.8,
+      transparent: true,
+      opacity: 0.9,
+    });
+
+    const accentMat = new THREE.MeshPhysicalMaterial({
+      color: 0xc72c43,
+      emissive: 0x721c2c,
+      emissiveIntensity: 0.55,
+      metalness: 0.26,
+      roughness: 0.14,
       transparent: true,
       opacity: 0.88,
     });
 
-    const accentMat = new THREE.MeshPhysicalMaterial({
-      color: 0x27c9d8,
-      emissive: 0x0f8fa0,
-      emissiveIntensity: 0.42,
-      metalness: 0.2,
-      roughness: 0.12,
-      transparent: true,
-      opacity: 0.84,
-    });
-
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x8bdce4,
+      color: 0x25d9e8,
       wireframe: true,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.26,
     });
 
     // Stepped campus monolith towers (Observe -> Discover -> Innovate -> Solve -> Impact)
@@ -160,9 +171,9 @@ export function HeroScene3D() {
       const line = new THREE.LineSegments(
         edges,
         new THREE.LineBasicMaterial({
-          color: p.accent ? 0xc9f3f4 : 0x27c9d8,
+          color: p.accent ? 0x25d9e8 : 0xc72c43,
           transparent: true,
-          opacity: p.accent ? 0.85 : 0.42,
+          opacity: p.accent ? 0.88 : 0.46,
         })
       );
       mesh.add(line);
@@ -173,13 +184,13 @@ export function HeroScene3D() {
     const coreMesh = new THREE.Mesh(
       coreGeo,
       new THREE.MeshPhysicalMaterial({
-        color: 0xc9f3f4,
-        emissive: 0x27c9d8,
-        emissiveIntensity: 0.65,
-        metalness: 0.15,
+        color: 0xf5edee,
+        emissive: 0x25d9e8,
+        emissiveIntensity: 0.62,
+        metalness: 0.2,
         roughness: 0.08,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.94,
       })
     );
     coreMesh.position.set(0, 2.28, 0);
@@ -199,7 +210,7 @@ export function HeroScene3D() {
     ringConfigs.forEach((rc) => {
       const rGeo = new THREE.TorusGeometry(rc.r, rc.tube, 12, 96);
       const rMat = new THREE.MeshBasicMaterial({
-        color: 0x27c9d8,
+        color: 0xc72c43,
         transparent: true,
         opacity: rc.opacity,
       });
@@ -264,10 +275,10 @@ export function HeroScene3D() {
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
     const pMat = new THREE.PointsMaterial({
-      color: 0x8bdce4,
+      color: 0x25d9e8,
       size: 0.036,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.52,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -293,6 +304,7 @@ export function HeroScene3D() {
       if (!container) return;
       const w = container.clientWidth;
       const h = Math.max(container.clientHeight, 1);
+      baseZ = getTargetZ();
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -338,7 +350,7 @@ export function HeroScene3D() {
       world.rotation.y = t * 0.08 + pointer.x * 0.36;
       world.rotation.x = pointer.y * 0.16 + scrollFactor * 0.24;
       world.position.y = -scrollFactor * 0.55;
-      camera.position.z = (isMobile ? 9.8 : 8.4) - scrollFactor * 1.4;
+      camera.position.z = baseZ - scrollFactor * 1.4;
 
       // Breathing monolith motion
       pillarMeshes.forEach((m) => {

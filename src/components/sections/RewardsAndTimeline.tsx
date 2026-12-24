@@ -30,7 +30,71 @@ export function RewardsAndTimeline() {
 
   return (
     <>
-      {/* SECTION 06: REWARDS — Deep Navy gradient + Floating Liquid Glass */}
+      {/* 05 · TIMELINE (Exact Schedule: 10, 12, 16, 17 Jan 2027) */}
+      <section className="timeline-editorial" id="timeline">
+        <div className="wrap">
+          <div className="timeline-editorial__head">
+            <motion.div
+              className="section-index is-dark"
+              initial={{ opacity: 0, x: -18 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.55, ease: MOTION_EASE.expo }}
+            >
+              <span className="section-index__num">05</span>
+              <span className="section-index__line" />
+              <span className="section-index__label">EVENT TIMELINE</span>
+            </motion.div>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.78, ease: MOTION_EASE.expo, delay: 0.06 }}
+            >
+              Mark every date.
+              <br />
+              <span>The event runs through 17 January.</span>
+            </motion.h2>
+          </div>
+
+          <div ref={timelineRef} className="timeline-rail">
+            <div className="timeline-rail__track" aria-hidden="true">
+              <motion.div
+                className="timeline-rail__fill"
+                style={{ scaleX: lineScale, transformOrigin: '0% 50%' }}
+              />
+            </div>
+
+            <div className="timeline-milestones">
+              {TIMELINE_MILESTONES.map((m, idx) => (
+                <motion.article
+                  key={m.id}
+                  className={`milestone-item ${m.status === 'active' ? 'is-active' : ''} ${m.status === 'finale' ? 'is-finale' : ''}`}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{
+                    duration: 0.68,
+                    ease: MOTION_EASE.expo,
+                    delay: waterfallDelay(idx, 0.08, 0.09),
+                  }}
+                >
+                  <div className="milestone-node">
+                    <span className="milestone-dot" />
+                  </div>
+                  <small className="milestone-phase">{m.stage}</small>
+                  <span className="milestone-date">{m.date}</span>
+                  <h3>{m.title}</h3>
+                  <p>{m.description}</p>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 06 · REWARDS & FUTURE SPONSORS */}
       <section className="rewards-section" id="rewards">
         <div className="rewards-section__orb" aria-hidden="true" />
         <div className="wrap">
@@ -45,7 +109,7 @@ export function RewardsAndTimeline() {
               >
                 <span className="section-index__num">06</span>
                 <span className="section-index__line" />
-                <span className="section-index__label">REWARDS & RECOGNITION</span>
+                <span className="section-index__label">REWARDS &amp; RECOGNITION</span>
               </motion.div>
 
               <motion.h2
@@ -54,9 +118,9 @@ export function RewardsAndTimeline() {
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.78, ease: MOTION_EASE.expo, delay: 0.06 }}
               >
-                Recognition that
+                Confirmed benefits.
                 <br />
-                <span>opens real doors.</span>
+                <span>More prizes to be announced.</span>
               </motion.h2>
             </div>
 
@@ -67,8 +131,8 @@ export function RewardsAndTimeline() {
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.68, ease: MOTION_EASE.apple, delay: 0.14 }}
             >
-              Only confirmed rewards are listed below. Additional cash prizes and partner benefits
-              will be announced following partnership and funding confirmations.
+              Additional rewards and cash prizes will be revealed after partnership and sponsorship
+              confirmations.
             </motion.p>
           </div>
 
@@ -110,68 +174,21 @@ export function RewardsAndTimeline() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* SECTION 07: TIMELINE — Light editorial connected progression */}
-      <section className="timeline-editorial" id="timeline">
-        <div className="wrap">
-          <div className="timeline-editorial__head">
-            <motion.div
-              className="section-index"
-              initial={{ opacity: 0, x: -18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.55, ease: MOTION_EASE.expo }}
-            >
-              <span className="section-index__num">07</span>
-              <span className="section-index__line" />
-              <span className="section-index__label">TIMELINE</span>
-            </motion.div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.78, ease: MOTION_EASE.expo, delay: 0.06 }}
-            >
-              Plan your pace.
-              <br />
-              <span>Keep the momentum.</span>
-            </motion.h2>
-          </div>
-
-          <div ref={timelineRef} className="timeline-rail">
-            <div className="timeline-rail__track" aria-hidden="true">
-              <motion.div
-                className="timeline-rail__fill"
-                style={{ scaleX: lineScale, transformOrigin: '0% 50%' }}
-              />
+          {/* Dedicated Sponsor & Partner Placeholder Rail */}
+          <div className="sponsor-slots">
+            <div className="sponsor-slots__head">
+              <span>SPONSORS &amp; PARTNERS</span>
+              <small>TO BE ANNOUNCED</small>
             </div>
-
-            <div className="timeline-milestones">
-              {TIMELINE_MILESTONES.map((m, idx) => (
-                <motion.article
-                  key={m.id}
-                  className={`milestone-item ${m.status === 'active' ? 'is-active' : ''}`}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={VIEWPORT_ONCE}
-                  transition={{
-                    duration: 0.68,
-                    ease: MOTION_EASE.expo,
-                    delay: waterfallDelay(idx, 0.08, 0.09),
-                  }}
-                >
-                  <div className="milestone-node">
-                    <span className="milestone-dot" />
+            <div className="sponsor-slots__grid">
+              {['PARTNER SLOT 01', 'PARTNER SLOT 02', 'PARTNER SLOT 03', 'PARTNER SLOT 04'].map(
+                (label) => (
+                  <div key={label} className="sponsor-slot">
+                    {label}
                   </div>
-                  <span className="milestone-date">{m.date}</span>
-                  <small className="milestone-phase">{m.phase}</small>
-                  <h3>{m.title}</h3>
-                  <p>{m.description}</p>
-                </motion.article>
-              ))}
+                )
+              )}
             </div>
           </div>
         </div>

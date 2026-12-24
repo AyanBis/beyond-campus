@@ -1,5 +1,5 @@
-import { BeyondCampusApp } from '@/components/BeyondCampusApp';
+import { HackYourCampusApp } from '@/components/HackYourCampusApp';
 
 export default function Home() {
-  return <BeyondCampusApp />;
+  return <HackYourCampusApp />;
 }

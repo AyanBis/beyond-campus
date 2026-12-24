@@ -17,19 +17,19 @@ export function FaqCtaFooter({ onRegisterClick }: FaqCtaFooterProps) {
 
   return (
     <>
-      {/* SECTION 08: FAQ — Minimal refined editorial accordion */}
+      {/* 07 · COMPLETE 17-ITEM FAQ */}
       <section className="faq-editorial" id="faq">
         <div className="wrap">
           <div className="faq-layout">
             <div className="faq-left">
               <motion.div
-                className="section-index"
+                className="section-index is-dark"
                 initial={{ opacity: 0, x: -18 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.55, ease: MOTION_EASE.expo }}
               >
-                <span className="section-index__num">08</span>
+                <span className="section-index__num">07</span>
                 <span className="section-index__line" />
                 <span className="section-index__label">FAQ</span>
               </motion.div>
@@ -40,12 +40,13 @@ export function FaqCtaFooter({ onRegisterClick }: FaqCtaFooterProps) {
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.72, ease: MOTION_EASE.expo, delay: 0.06 }}
               >
-                Clear answers
+                Everything you
                 <br />
-                <span>before you begin.</span>
+                <span>need to know.</span>
               </motion.h2>
               <p className="faq-hint">
-                Everything you need to know about eligibility, team size, format and deadlines.
+                Answers covering eligibility, team size, submission requirements, shortlisting,
+                16–17 January rounds and confirmed rewards.
               </p>
             </div>
 
@@ -86,12 +87,12 @@ export function FaqCtaFooter({ onRegisterClick }: FaqCtaFooterProps) {
         </div>
       </section>
 
-      {/* SECTION 09: FINAL CTA — Full-width cinematic morphing aurora finale */}
+      {/* 08 · FINAL CTA */}
       <section className="final-cta" id="register">
         <div className="final-cta__aurora" aria-hidden="true" />
         <div className="final-cta__grid" aria-hidden="true" />
         <div className="final-cta__watermark" aria-hidden="true">
-          BC.
+          HYC
         </div>
 
         <div className="wrap final-cta__inner">
@@ -102,7 +103,7 @@ export function FaqCtaFooter({ onRegisterClick }: FaqCtaFooterProps) {
             transition={{ duration: 0.6, ease: MOTION_EASE.expo }}
           >
             <GlassBadge variant="cyan" pulse>
-              DEADLINE · {EVENT_META.deadlineShort}
+              SUBMIT BY {EVENT_META.deadlineShort} · LIVE {EVENT_META.eventDatesShort}
             </GlassBadge>
           </motion.div>
 
@@ -112,11 +113,9 @@ export function FaqCtaFooter({ onRegisterClick }: FaqCtaFooterProps) {
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.85, ease: MOTION_EASE.expo, delay: 0.08 }}
           >
-            Your campus has
+            {EVENT_META.name}
             <br />
-            problems. <span>Make them</span>
-            <br />
-            <span>your starting point.</span>
+            <span>Fix what you walk past.</span>
           </motion.h2>
 
           <motion.p
@@ -125,8 +124,9 @@ export function FaqCtaFooter({ onRegisterClick }: FaqCtaFooterProps) {
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.72, ease: MOTION_EASE.apple, delay: 0.16 }}
           >
-            Participate solo or with a team of up to four. Research deeply, build a thoughtful pitch
-            deck and compete online with students across India.
+            Form a team of 1–4. Submit your 8–10 slide pitch deck and supporting document (less than
+            10 MB) by 10 January 2027. After the semi-final on 16 January, the final 10 teams pitch
+            live to external judges on 17 January.
           </motion.p>
 
           <motion.div
@@ -146,7 +146,7 @@ export function FaqCtaFooter({ onRegisterClick }: FaqCtaFooterProps) {
         </div>
       </section>
 
-      {/* SECTION 10: FOOTER */}
+      {/* FOOTER */}
       <footer className="site-footer">
         <div className="wrap site-footer__top">
           <div className="site-footer__brand">
@@ -157,9 +157,9 @@ export function FaqCtaFooter({ onRegisterClick }: FaqCtaFooterProps) {
               height={143}
             />
             <p>
-              {EVENT_META.tagline}
+              <strong>{EVENT_META.name}</strong> — {EVENT_META.statement}
               <br />
-              An initiative by {EVENT_META.organiser}.
+              An official {EVENT_META.organiserLabel} initiative.
             </p>
           </div>
 
@@ -176,24 +176,28 @@ export function FaqCtaFooter({ onRegisterClick }: FaqCtaFooterProps) {
             <div>
               <b>PORTALS</b>
               <button type="button" onClick={onRegisterClick}>
-                Unstop <span>SOON</span>
+                Unstop Registration <span>SOON</span>
               </button>
               <button type="button" onClick={onRegisterClick}>
-                Devfolio <span>SOON</span>
+                Startup Grind Event Page <span>SOON</span>
               </button>
               <button type="button" onClick={onRegisterClick}>
                 Pitch Submission <span>SOON</span>
               </button>
               <button type="button" onClick={onRegisterClick}>
-                Discord Community <span>SOON</span>
+                Prototype Upload <span>OPTIONAL</span>
               </button>
             </div>
           </div>
         </div>
 
         <div className="wrap site-footer__bottom">
-          <span>© 2026 {EVENT_META.name} · {EVENT_META.organiser.toUpperCase()}</span>
-          <span>ONLINE ACROSS INDIA · DEADLINE {EVENT_META.deadlineShort}</span>
+          <span>
+            © 2026 {EVENT_META.name} · {EVENT_META.organiser}
+          </span>
+          <span>
+            DEADLINE {EVENT_META.deadlineShort} · FINALS {EVENT_META.eventDatesShort}
+          </span>
         </div>
       </footer>
     </>

@@ -14,7 +14,7 @@ interface GlassNavigationProps {
 
 export function GlassNavigation({ ready, onRegisterClick }: GlassNavigationProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [activeHref, setActiveHref] = useState<string>('#about');
+  const [activeHref, setActiveHref] = useState<string>('#challenge');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -59,8 +59,14 @@ export function GlassNavigation({ ready, onRegisterClick }: GlassNavigationProps
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileOpen]);
 
@@ -83,7 +89,7 @@ export function GlassNavigation({ ready, onRegisterClick }: GlassNavigationProps
         transition={{ duration: 0.72, ease: MOTION_EASE.expo }}
       >
         <div className="glass-nav">
-          <a href="#top" className="glass-nav__brand" aria-label="Beyond Campus Home">
+          <a href="#top" className="glass-nav__brand" aria-label="HACK YOUR CAMPUS Home">
             <Image
               src="/startup-grind-kiit-logo.webp"
               alt="Startup Grind KIIT"
@@ -94,7 +100,7 @@ export function GlassNavigation({ ready, onRegisterClick }: GlassNavigationProps
             />
             <span className="glass-nav__sep" aria-hidden="true" />
             <span className="glass-nav__event">
-              BEYOND
+              HACK YOUR
               <br />
               CAMPUS
             </span>
@@ -147,14 +153,17 @@ export function GlassNavigation({ ready, onRegisterClick }: GlassNavigationProps
         {mobileOpen && (
           <motion.div
             className="mobile-glass-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
             initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            animate={{ opacity: 1, backdropFilter: 'blur(26px)' }}
+            animate={{ opacity: 1, backdropFilter: 'blur(20px)' }}
             exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            transition={{ duration: 0.3, ease: MOTION_EASE.apple }}
+            transition={{ duration: 0.28, ease: MOTION_EASE.apple }}
           >
             <div className="mobile-glass-drawer__inner">
               <div className="mobile-glass-drawer__eyebrow">
-                <span className="dot" /> {EVENT_META.deadlineShort} · ONLINE ACROSS INDIA
+                <span className="dot" /> {EVENT_META.eventDatesShort} · ONLINE ACROSS INDIA
               </div>
               <nav aria-label="Mobile navigation">
                 {NAV_LINKS.map((link, i) => (

@@ -2,9 +2,22 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, ChevronLeft, ChevronRight, FileText } from 'lucide-react';
-import { DECK_SLIDES, EVENT_META } from '@/lib/event-config';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  FileArchive,
+  Box,
+} from 'lucide-react';
+import { DECK_SLIDES, EVENT_META, SUBMISSION_DELIVERABLES } from '@/lib/event-config';
 import { MOTION_EASE, VIEWPORT_ONCE } from '@/lib/motion';
+
+function DeliverableIcon({ iconKey }: { iconKey: 'deck' | 'doc' | 'proto' }) {
+  if (iconKey === 'deck') return <FileText size={22} />;
+  if (iconKey === 'doc') return <FileArchive size={22} />;
+  return <Box size={22} />;
+}
 
 export function SubmissionDeckSection() {
   const [slideIdx, setSlideIdx] = useState(0);
@@ -16,55 +29,81 @@ export function SubmissionDeckSection() {
   return (
     <section className="deck-section" id="submission">
       <div className="wrap">
-        <div className="deck-grid">
-          {/* Left editorial + Ink deadline monolith */}
-          <div className="deck-left">
-            <motion.div
-              className="section-index"
-              initial={{ opacity: 0, x: -18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.55, ease: MOTION_EASE.expo }}
-            >
-              <span className="section-index__num">04</span>
-              <span className="section-index__line" />
-              <span className="section-index__label">PITCH DECK REQUIREMENTS</span>
-            </motion.div>
+        <div className="deck-header-row">
+          <motion.div
+            className="section-index is-dark"
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.55, ease: MOTION_EASE.expo }}
+          >
+            <span className="section-index__num">03</span>
+            <span className="section-index__line" />
+            <span className="section-index__label">SUBMISSION REQUIREMENTS</span>
+          </motion.div>
 
+          <div className="deck-head-split">
             <motion.h2
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.78, ease: MOTION_EASE.expo, delay: 0.06 }}
             >
-              Your idea.
+              Three submission slots.
               <br />
-              Your research.
-              <br />
-              <span>Your pitch.</span>
+              <span>Deadline: 10 January 2027.</span>
             </motion.h2>
+            <p className="deck-head-sub">
+              Clearly prepare your required pitch deck and supporting document before the deadline.
+              A prototype or demo can also be submitted in the dedicated optional slot.
+            </p>
+          </div>
+        </div>
 
-            <motion.p
-              className="deck-intro"
-              initial={{ opacity: 0, y: 20 }}
+        {/* Prominent 3 Deliverable Requirement Cards */}
+        <div className="deliverable-grid">
+          {SUBMISSION_DELIVERABLES.map((item, idx) => (
+            <motion.article
+              key={item.index}
+              className={`deliverable-card ${item.tag === 'OPTIONAL' ? 'is-optional' : ''}`}
+              initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.7, ease: MOTION_EASE.apple, delay: 0.12 }}
+              transition={{ duration: 0.65, ease: MOTION_EASE.expo, delay: idx * 0.08 }}
             >
-              Your pitch deck should demonstrate that you understand the problem, have researched it
-              and developed a solution worth considering. Below is the recommended 8-slide
-              structure—no mandatory slide count or file format is prescribed here.
-            </motion.p>
+              <div className="deliverable-card__top">
+                <span className="deliverable-icon">
+                  <DeliverableIcon iconKey={item.iconKey} />
+                </span>
+                <span className={`deliverable-tag ${item.tag === 'OPTIONAL' ? 'is-opt' : 'is-req'}`}>
+                  {item.tag}
+                </span>
+              </div>
+              <div className="deliverable-spec">{item.spec}</div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <small>{item.note}</small>
+            </motion.article>
+          ))}
+        </div>
 
-            <motion.div
-              className="deadline-monolith"
-              initial={{ opacity: 0, y: 28, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.72, ease: MOTION_EASE.expo, delay: 0.18 }}
-            >
+        {/* Interactive 8-Slide Recommended Pitch Deck Explorer */}
+        <div className="deck-grid">
+          <div className="deck-left">
+            <span className="deck-kicker">RECOMMENDED PITCH DECK GUIDE</span>
+            <h3>
+              Build an 8–10 slide
+              <br />
+              <span>pitch deck that lands.</span>
+            </h3>
+            <p className="deck-intro">
+              Use this recommended 8-slide backbone to prove you understand the campus problem,
+              validated it with evidence and built a realistic solution.
+            </p>
+
+            <div className="deadline-monolith">
               <div className="deadline-monolith__eyebrow">
-                <span className="pulse-dot" /> CONFIRMED DEADLINE
+                <span className="pulse-dot" /> SUBMISSION DEADLINE
               </div>
               <div className="deadline-monolith__date">
                 <span className="day">{EVENT_META.deadlineDay}</span>
@@ -73,11 +112,10 @@ export function SubmissionDeckSection() {
                   <small>{EVENT_META.deadlineYear}</small>
                 </div>
               </div>
-              <p>Final date to submit your pitch deck online. Top {EVENT_META.shortlistCount} teams advance.</p>
-            </motion.div>
+              <p>Portal link placeholder — will open once announced by {EVENT_META.organiserLabel}.</p>
+            </div>
           </div>
 
-          {/* Right interactive dimensional 8-slide pitch deck viewer */}
           <div className="deck-right">
             <div className="deck-stack" aria-live="polite">
               <div className="deck-layer deck-layer--back-2" aria-hidden="true" />
@@ -96,7 +134,7 @@ export function SubmissionDeckSection() {
                     <span className="deck-active-slide__pill">
                       <FileText size={12} /> {slide.label} / 08
                     </span>
-                    <span className="deck-active-slide__brand">RECOMMENDED STRUCTURE</span>
+                    <span className="deck-active-slide__brand">PITCH DECK: 8–10 SLIDES</span>
                   </div>
 
                   <div className="deck-active-slide__body">

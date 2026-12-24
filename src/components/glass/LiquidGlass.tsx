@@ -212,7 +212,7 @@ export function GlassModal({
   open,
   onClose,
   title = 'Registration Opening Soon',
-  context = 'Official registration portals (Unstop & Devfolio) and the pitch submission link will appear here once confirmed by Startup Grind KIIT.',
+  context = 'Official registration and submission portals for HACK YOUR CAMPUS will be published here once confirmed by Startup Grind KIIT.',
 }: GlassModalProps) {
   useEffect(() => {
     if (!open) return;
@@ -229,10 +229,9 @@ export function GlassModal({
 
   const channels = [
     { label: 'Unstop Registration', value: EXTERNAL_LINKS.UNSTOP_REGISTRATION_URL },
-    { label: 'Devfolio Registration', value: EXTERNAL_LINKS.DEVFOLIO_REGISTRATION_URL },
-    { label: 'Pitch Deck Submission', value: EXTERNAL_LINKS.PITCH_SUBMISSION_URL },
-    { label: 'Startup Grind Event Page', value: EXTERNAL_LINKS.GLOBAL_STARTUP_GRIND_EVENT_URL },
-    { label: 'Discord Community', value: EXTERNAL_LINKS.DISCORD_INVITE_URL },
+    { label: 'Official Startup Grind Event Page', value: EXTERNAL_LINKS.GLOBAL_STARTUP_GRIND_EVENT_URL },
+    { label: 'Pitch Deck Submission (8–10 Slides)', value: EXTERNAL_LINKS.PITCH_SUBMISSION_URL },
+    { label: 'Prototype Submission (Optional)', value: EXTERNAL_LINKS.PROTOTYPE_SUBMISSION_URL },
   ];
 
   return (
@@ -290,7 +289,7 @@ export function GlassModal({
             <div className="lg-modal__foot">
               <div className="lg-modal__meta">
                 <ShieldCheck size={15} />
-                <span>Deadline: {EVENT_META.deadlineFull} · 100% Online</span>
+                <span>Submit by {EVENT_META.deadlineFull} · Live {EVENT_META.eventDatesShort}</span>
               </div>
               <GlassButton variant="primary" onClick={onClose} magnetic={false}>
                 Got it <ArrowUpRight size={15} />

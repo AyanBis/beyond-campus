@@ -1,5 +1,5 @@
 /**
- * Central motion architecture presets for Beyond Campus.
+ * Central motion architecture presets for HACK YOUR CAMPUS.
  * Responsibility split:
  * - GSAP + ScrollTrigger: Cinematic curtain intro timeline & scroll-linked parallax/zoom choreography.
  * - Framer Motion: React component reveals, 3D flips, layout/tab indicators, magnetic buttons, modals & accordions.

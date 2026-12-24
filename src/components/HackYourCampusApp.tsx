@@ -4,9 +4,9 @@ import { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { CurtainIntro } from '@/components/transitions/CurtainIntro';
 import { SmoothScroll } from '@/components/transitions/SmoothScroll';
+import { AmbientSpotlight } from '@/components/effects/AmbientSpotlight';
 import { GlassNavigation } from '@/components/navigation/GlassNavigation';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { EditorialAbout } from '@/components/sections/EditorialAbout';
 import { ChallengeSection } from '@/components/sections/ChallengeSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { SubmissionDeckSection } from '@/components/sections/SubmissionDeckSection';
@@ -14,19 +14,13 @@ import { EvaluationSection } from '@/components/sections/EvaluationSection';
 import { RewardsAndTimeline } from '@/components/sections/RewardsAndTimeline';
 import { FaqCtaFooter } from '@/components/sections/FaqCtaFooter';
 import { GlassModal } from '@/components/glass/LiquidGlass';
-import { AmbientSpotlight } from '@/components/effects/AmbientSpotlight';
 
-export function BeyondCampusApp() {
+export function HackYourCampusApp() {
   const [introReady, setIntroReady] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const handleIntroComplete = useCallback(() => {
-    setIntroReady(true);
-  }, []);
-
-  const openRegisterModal = useCallback(() => {
-    setModalOpen(true);
-  }, []);
+  const handleIntroComplete = useCallback(() => setIntroReady(true), []);
+  const openRegisterModal = useCallback(() => setModalOpen(true), []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -35,9 +29,8 @@ export function BeyondCampusApp() {
       <CurtainIntro onComplete={handleIntroComplete} />
       <GlassNavigation ready={introReady} onRegisterClick={openRegisterModal} />
 
-      <main className="bc-main">
+      <main className="hyc-main">
         <HeroSection ready={introReady} onRegisterClick={openRegisterModal} />
-        <EditorialAbout />
         <ChallengeSection />
         <ProcessSection />
         <SubmissionDeckSection />
